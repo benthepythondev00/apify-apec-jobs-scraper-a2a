@@ -1,0 +1,252 @@
+[
+  {
+    "name": "APEC Jobs Scraper - French Executive Jobs",
+    "description": "Returns executive and manager jobs from APEC, France's job board for cadres: title, company, location, contract type, salary, publication date, full description and listing link. Search by keyword, location and contract type, or paste an APEC search link. Turn details off for quick lists.",
+    "url": "https://apify-apec-jobs-scraper-a2a.example.com/a2a",
+    "version": "1.0.25",
+    "capabilities": [
+      {
+        "name": "search_jobs",
+        "description": "Search APEC French executive jobs by search URL or keyword, location and contract type, and return normalized listing rows.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "searchUrls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "maxItems": 20,
+              "default": [],
+              "description": "Optional APEC search-result URLs on apec.fr (for example https://www.apec.fr/candidat/recherche-emploi.html/emploi?motsCles=python&lieux=75). Their keyword, location, contract, experience, sector, telework and salary query parameters are preserved. When supplied, keyword, location and contractTypes are ignored."
+            },
+            "keyword": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "python",
+              "description": "French job title, role or skill, for example python, data engineer, directeur commercial or cybersécurité. Empty or omitted falls back to python."
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "description": "Optional French city, department number or region, resolved with APEC's own location suggestions. Empty searches all of France."
+            },
+            "contractTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CDI",
+                  "CDD",
+                  "STAGE",
+                  "INTERIM",
+                  "ALTERNANCE"
+                ]
+              },
+              "uniqueItems": true,
+              "maxItems": 10,
+              "default": [],
+              "description": "Optional contract filter; leave empty for all contract types."
+            },
+            "includeDetails": {
+              "type": "boolean",
+              "default": false,
+              "description": "Fetch each job's full description, candidate profile, company description, skills and public recruiter identity. Defaults to false for fast summary responses."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 10,
+              "description": "Maximum unique jobs returned across all searches."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One APEC job listing with fields id, reference, title, company, location, locations, department, salary, salary_min_eur, salary_max_eur, currency, contract_type, contract_type_id, experience_level_id, telework, telework_id, published_at, first_published_at, updated_at, description, candidate_profile, company_description, skills, skills_by_type, application_type, contact_name, contact_role, logo, job_function_id, industry_id, positions, part_time, confidential, lead_score, url, source, search and scraped_at."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "jobs_summary",
+        "description": "Aggregate returned APEC rows into company, location, department, contract type, telework, disclosed salary and coverage counts.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "searchUrls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "maxItems": 20,
+              "default": [],
+              "description": "Optional APEC search-result URLs on apec.fr (for example https://www.apec.fr/candidat/recherche-emploi.html/emploi?motsCles=python&lieux=75). Their keyword, location, contract, experience, sector, telework and salary query parameters are preserved. When supplied, keyword, location and contractTypes are ignored."
+            },
+            "keyword": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "python",
+              "description": "French job title, role or skill, for example python, data engineer, directeur commercial or cybersécurité. Empty or omitted falls back to python."
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "description": "Optional French city, department number or region, resolved with APEC's own location suggestions. Empty searches all of France."
+            },
+            "contractTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CDI",
+                  "CDD",
+                  "STAGE",
+                  "INTERIM",
+                  "ALTERNANCE"
+                ]
+              },
+              "uniqueItems": true,
+              "maxItems": 10,
+              "default": [],
+              "description": "Optional contract filter; leave empty for all contract types."
+            },
+            "includeDetails": {
+              "type": "boolean",
+              "default": false,
+              "description": "Fetch each job's full description, candidate profile, company description, skills and public recruiter identity. Defaults to false for fast summary responses."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 10,
+              "description": "Maximum unique jobs returned across all searches."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "job_count": {
+                  "type": "integer"
+                },
+                "company_count": {
+                  "type": "integer"
+                },
+                "with_description_count": {
+                  "type": "integer"
+                },
+                "with_location_count": {
+                  "type": "integer"
+                },
+                "with_contract_type_count": {
+                  "type": "integer"
+                },
+                "with_telework_count": {
+                  "type": "integer"
+                },
+                "with_salary_count": {
+                  "type": "integer"
+                },
+                "with_url_count": {
+                  "type": "integer"
+                },
+                "salary_min_eur_lowest": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "salary_max_eur_highest": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "by_location": {
+                  "type": "object"
+                },
+                "by_department": {
+                  "type": "object"
+                },
+                "by_contract_type": {
+                  "type": "object"
+                },
+                "by_telework": {
+                  "type": "object"
+                },
+                "top_companies": {
+                  "type": "object"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-vWrE67Wzi21uFTNXB-a10n45hAkn-apec-jobs-scraper.png",
+    "agent_card_url": "https://apify-apec-jobs-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/apec-jobs-scraper"
+  }
+]

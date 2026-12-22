@@ -1,0 +1,53 @@
+{
+  "actor": "benthepythondev/apec-jobs-scraper",
+  "actor_id": "vWrE67Wzi21uFTNXB",
+  "name": "apec-jobs-scraper",
+  "title": "APEC Jobs Scraper - French Executive Jobs",
+  "username": "benthepythondev",
+  "description": "Returns executive and manager jobs from APEC, France's job board for cadres: title, company, location, contract type, salary, publication date, full description and listing link. Search by keyword, location and contract type, or paste an APEC search link. Turn details off for quick lists.",
+  "categories": [
+    "JOBS",
+    "LEAD_GENERATION",
+    "BUSINESS"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-vWrE67Wzi21uFTNXB-a10n45hAkn-apec-jobs-scraper.png",
+  "store_url": "https://apify.com/benthepythondev/apec-jobs-scraper",
+  "version": "1.0.25",
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 0.005,
+        "primary": false,
+        "one_time": true
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "result",
+        "description": "Charged for each unique APEC executive job saved to the default dataset.",
+        "price_usd_free": 0.004,
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "searchUrls": [
+      "https://www.apec.fr/candidat/recherche-emploi.html/emploi?motsCles=python&lieux=75"
+    ],
+    "keyword": "python",
+    "location": "Paris",
+    "contractTypes": [],
+    "includeDetails": true,
+    "maxResults": 5
+  },
+  "stats": {
+    "total_runs": 2108,
+    "total_users": 17,
+    "users_30d": 6
+  },
+  "generated_at": "2026-12-22T00:11:22Z"
+}

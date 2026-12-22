@@ -1,0 +1,55 @@
+# APEC Jobs Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the APEC Jobs Scraper Apify Actor, returning live APEC French executive job rows and deterministic job market summaries.
+
+## What it is
+
+APEC Jobs Scraper A2A is a self-hostable A2A v1.0 agent for reading APEC, France's job board for cadres, by keyword, location, contract type or APEC search URL. It wraps the public Apify Actor at https://apify.com/benthepythondev/apec-jobs-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `apec.search_jobs`: search APEC by up to 20 `searchUrls` on apec.fr or by `keyword` (default `python`), `location` (French city, department or region), `contractTypes` (`CDI`, `CDD`, `STAGE`, `INTERIM`, `ALTERNANCE`), `includeDetails` (default false) and `maxResults` from 1 to 1000 (default 10). Returns rows with id, reference, title, company, location, department, salary text and parsed annual EUR range, contract type, telework, publication dates, description, candidate profile, company description, skills, public recruiter identity, lead_score, url and scraped_at.
+- `apec.jobs_summary`: run a search and compute job_count, company_count, with_description_count, with_location_count, with_contract_type_count, with_telework_count, with_salary_count, with_url_count, salary_min_eur_lowest, salary_max_eur_highest, by_location, by_department, by_contract_type, by_telework and top_companies from the returned rows only. Counts are returned rows, not total APEC vacancies.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-apec-jobs-scraper-a2a.git
+cd apify-apec-jobs-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Default input: searchUrls `[]`, keyword `python`, location empty (all France), contractTypes `[]`, includeDetails false, maxResults 10.
+- An empty search ends SUCCEEDED with one `{"status": "no_results"}` marker row; the A2A server drops it and completes the task with count 0 and the run status message in note.
+- APEC sits behind DataDome protection; runs can fail or return fewer rows when APEC refuses requests. The Actor does not invent jobs.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Rows may include public recruiter name and role; handle personal data under GDPR.
+- Product page and live pricing: https://apify.com/benthepythondev/apec-jobs-scraper
+- Source: https://github.com/benthepythondev00/apify-apec-jobs-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"keyword":"data engineer","location":"Paris","contractTypes":["CDI"],"includeDetails":true,"maxResults":10}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or by APEC. Handle job and company data under applicable data-protection law and the source site's terms.

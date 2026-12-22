@@ -1,0 +1,93 @@
+{
+  "name": "APEC Jobs Scraper - French Executive Jobs",
+  "description": "Returns executive and manager jobs from APEC, France's job board for cadres: title, company, location, contract type, salary, publication date, full description and listing link. Search by keyword, location and contract type, or paste an APEC search link. Turn details off for quick lists.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-apec-jobs-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.25",
+  "documentationUrl": "https://apify.com/benthepythondev/apec-jobs-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "apec.search_jobs",
+      "name": "Search APEC French executive jobs by keyword, location and contract type",
+      "description": "Read APEC, France's job board for cadres, and return one normalized row per unique job. Maps directly to the Apify Actor input schema: searchUrls (up to 20 APEC search-result URLs on apec.fr, preserving APEC query parameters), keyword (default python), location (French city, department or region resolved through APEC suggestions), contractTypes (CDI, CDD, STAGE, INTERIM, ALTERNANCE), includeDetails (default false; true fetches full advert text, candidate profile, company description, skills and public recruiter identity) and maxResults from 1 to 1000 (default 10). Rows carry title, company, location, department, salary text and parsed annual EUR range, contract type, telework, publication dates, recruiter fields and listing URL.",
+      "tags": [
+        "apec",
+        "france",
+        "french-jobs",
+        "executive-jobs",
+        "cadres",
+        "jobs",
+        "job-board",
+        "apify",
+        "job-search",
+        "hiring"
+      ],
+      "examples": [
+        "Search APEC for python jobs in Paris with details, maxResults 5",
+        "Find \"data engineer\" jobs in Lyon with CDI, maxResults 25",
+        "{\"keyword\": \"cybersécurité\", \"location\": \"Toulouse\", \"contractTypes\": [\"CDI\"], \"includeDetails\": true, \"maxResults\": 10}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "apec.jobs_summary",
+      "name": "Summarize APEC job rows by company, location, department, contract and salary",
+      "description": "Run the same APEC search and return deterministic aggregates computed only from the returned rows: job count, distinct company count, description, location, contract type, telework, disclosed salary and URL coverage, lowest salary_min_eur and highest salary_max_eur among disclosed ranges, counts by location and department (top 15 each), contract type and telework label, and top companies (top 10). Counts are returned rows, not total APEC vacancies; undisclosed salaries are not inferred.",
+      "tags": [
+        "apec",
+        "france",
+        "french-jobs",
+        "salary",
+        "hiring-trends",
+        "statistics",
+        "market-analysis",
+        "companies",
+        "contract-type",
+        "telework"
+      ],
+      "examples": [
+        "Summarize APEC salaries and contract types for data engineer jobs in Paris",
+        "Breakdown of top companies and telework labels for CDI python jobs",
+        "{\"skill\": \"apec.jobs_summary\", \"keyword\": \"data engineer\", \"location\": \"Paris\", \"maxResults\": 50}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-vWrE67Wzi21uFTNXB-a10n45hAkn-apec-jobs-scraper.png"
+}
